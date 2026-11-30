@@ -1,0 +1,5 @@
+*.exe
+inventory
+runs/
+.vscode/
+checker.exe
