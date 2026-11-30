@@ -91,7 +91,9 @@ typedef struct Promo {
 | qty: 4     |
 | cost: 120  |
 +-----+------+
-      | next -> NULL
+      | next
+      +--> NULL
+
 
 [carts_head]
        |
@@ -107,14 +109,15 @@ typedef struct Promo {
 | pid: P001    |     | pid: P002    |
 | qty: 3       |     | qty: 1       |
 +-------+------+     +-------+------+
-        | next               | next -> NULL
-        v
+        | next               | next
+        v                    +--> NULL
 +--------------+
 | CartItem     |
 | pid: P002    |
 | qty: 1       |
 +-------+------+
-        | next -> NULL
+        | next
+        +--> NULL
 ```
 
 - **批次 FIFO 維護方式**：在 `store.c: add_batch_to_product()` 中，新進貨或讀取的批次一律附加於 `batches_tail->next`，並將 `batches_tail` 更新為該新批次；結帳與發放贈品時，一律自 `batches_head`（最舊批次）開始扣減，確保嚴格的先進先出順序。
